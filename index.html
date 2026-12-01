@@ -1,4 +1,3 @@
-here
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -11,34 +10,38 @@ here
 body{margin:0;background:#080d16;color:#edf3fa;font-family:Arial,sans-serif}
 header{padding:20px;border-bottom:1px solid #253244;display:flex;justify-content:space-between;align-items:center}
 .logo{font-size:22px;font-weight:bold;color:#55e5a1}
-.logo span{color:#fff}
-.tag{color:#8b9bb0;font-size:12px}
+.logo span{color:white}
+.tag{color:#91a2b8;font-size:13px}
 main{max-width:950px;margin:35px auto;padding:15px}
-.hero{text-align:center;padding:30px 10px}
-.hero h1{font-size:34px;margin:10px}
+.hero{text-align:center;padding:35px 10px}
+.hero h1{font-size:32px}
 .hero h1 span{color:#55e5a1}
-.hero p{color:#91a2b8;line-height:1.9}
-.panel{background:#111b29;border:1px solid #26374a;border-radius:16px;padding:22px;margin:18px 0}
-h2{font-size:19px}
-input{width:100%;padding:16px;border-radius:9px;border:1px solid #34465b;background:#080f19;color:white;font-size:15px;margin:12px 0}
-button{border:0;border-radius:9px;background:#55e5a1;color:#07130e;font-weight:bold;padding:15px;width:100%;font-size:16px;cursor:pointer}
+.hero p{color:#91a2b8;line-height:2}
+.panel{background:#111b29;border:1px solid #26374a;border-radius:18px;padding:22px;margin:20px 0}
+h2{font-size:21px}
+input:not([type=checkbox]){width:100%;padding:17px;border-radius:12px;border:1px solid #34465b;background:#080f19;color:white;font-size:16px;margin:15px 0}
+input[type=checkbox]{width:19px;height:19px;vertical-align:middle}
+button{border:0;border-radius:10px;background:#55e5a1;color:#07130e;font-weight:bold;padding:16px;width:100%;font-size:16px;cursor:pointer}
 button:disabled{opacity:.5}
-label{font-size:13px;color:#bdc9d8;line-height:2}
-input[type=checkbox]{width:auto;margin-left:8px}
+label{color:#bdc9d8;font-size:13px;line-height:2}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.stat{background:#0b1420;border:1px solid #26374a;padding:17px;border-radius:12px}
-.stat strong{display:block;color:#55e5a1;font-size:22px;margin-bottom:8px}
+.stat{background:#0b1420;border:1px solid #26374a;padding:18px;border-radius:12px}
+.stat strong{display:block;color:#55e5a1;font-size:23px;margin-bottom:8px}
 .stat small{color:#91a2b8}
-.result{padding:14px;border-bottom:1px solid #283749;line-height:1.8}
+.result{padding:15px 5px;border-bottom:1px solid #283749;line-height:1.9}
 .good{color:#55e5a1}
 .warn{color:#ffca72}
 .bad{color:#ff7777}
 .hidden{display:none}
 footer{text-align:center;padding:30px;color:#718198;font-size:12px}
-@media(max-width:480px){.hero h1{font-size:27px}.grid{grid-template-columns:1fr}}
+@media(max-width:480px){
+.hero h1{font-size:27px}
+.grid{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
+
 <header>
  <div class="logo">MOHAMAD <span>CYBER</span></div>
  <div class="tag">SECURITY PLATFORM</div>
@@ -46,42 +49,61 @@ footer{text-align:center;padding:30px;color:#718198;font-size:12px}
 
 <main>
 <section class="hero">
- <div style="color:#55e5a1">◈ CYBER SECURITY CENTER</div>
+ <div class="good">◈ CYBER SECURITY CENTER</div>
  <h1>احمِ موقعك مع <span>MOHAMAD CYBER</span></h1>
- <p>منصة أولية لفحص مؤشرات أمان المواقع ومساعدتك على معرفة إعدادات الحماية الأساسية.</p>
+ <p>منصة لمراجعة مؤشرات الحماية الأساسية للمواقع الإلكترونية.</p>
 </section>
 
 <section class="panel">
  <h2>⌕ فحص الموقع</h2>
- <p class="tag">أدخل عنوان موقع تملكه أو لديك تصريح بفحصه.</p>
+ <p class="tag">أدخل موقعاً تملكه أو لديك تصريح بفحصه.</p>
+
  <input id="url" type="url" placeholder="https://example.com" dir="ltr">
+
  <label>
  <input id="permission" type="checkbox">
- أؤكد أنني مالك الموقع أو أملك تفويضاً صريحاً لفحصه.
+ أؤكد ملكية الموقع أو امتلاكي تصريحاً بفحصه.
  </label>
+
  <br><br>
- <button onclick="scan()">بدء الفحص الأولي</button>
- <p class="tag">هذه النسخة تفحص صيغة الرابط ومؤشرات أساسية محلياً فقط، ولا تنفذ فحص ثغرات على الخادم.</p>
+ <button id="scanBtn" onclick="scan()">بدء الفحص الأمني</button>
+
+ <p class="tag">
+ الفحص الحالي يختبر الوصول عبر HTTPS ويحاول قراءة بعض رؤوس الحماية.
+ لا ينفذ اختبارات اختراق أو استغلال ثغرات.
+ </p>
 </section>
 
 <section id="report" class="panel hidden">
- <h2>تقرير الفحص الأولي</h2>
+ <h2>تقرير الفحص</h2>
+ <p id="target" class="tag"></p>
+
  <div class="grid">
-  <div class="stat"><strong id="score">--</strong><small>مؤشر HTTPS</small></div>
-  <div class="stat"><strong id="checks">0</strong><small>اختبارات محلية</small></div>
+  <div class="stat">
+   <strong id="httpsStatus">--</strong>
+   <small>اتصال HTTPS</small>
+  </div>
+  <div class="stat">
+   <strong id="headerCount">--</strong>
+   <small>رؤوس حماية تمت قراءتها</small>
+  </div>
  </div>
- <div id="results" style="margin-top:15px"></div>
- <button onclick="copyReport()" style="margin-top:15px">نسخ التقرير</button>
+
+ <div id="results" style="margin-top:18px"></div>
+
+ <button onclick="copyReport()" style="margin-top:20px">
+ نسخ التقرير
+ </button>
 </section>
 
 <section class="panel">
- <h2>الأدوات القادمة</h2>
- <div class="result">◈ SSL/TLS Security Analysis</div>
- <div class="result">◈ HTTP Security Headers</div>
- <div class="result">◈ OWASP ZAP Integration</div>
- <div class="result">◈ Vulnerability Reports</div>
- <div class="result">◈ PDF Reports & Client Dashboard</div>
- <p class="tag">هذه الميزات مخطط لها ولم يتم تفعيلها بعد.</p>
+ <h2>أدوات المنصة</h2>
+ <div class="result">◈ HTTPS Connection Check</div>
+ <div class="result">◈ Security Headers Review</div>
+ <div class="result">◈ SSL Certificate Analysis – قريباً</div>
+ <div class="result">◈ OWASP ZAP Integration – قريباً</div>
+ <div class="result">◈ Nuclei Scanner – قريباً</div>
+ <div class="result">◈ PDF Security Reports – قريباً</div>
 </section>
 
 <section class="panel">
@@ -89,11 +111,11 @@ footer{text-align:center;padding:30px;color:#718198;font-size:12px}
  <div class="grid">
   <div class="stat">
    <strong>FREE</strong>
-   <small>تجربة الواجهة مجاناً</small>
+   <small>تجربة الفحص الأولي</small>
   </div>
   <div class="stat">
    <strong>PRO</strong>
-   <small>قريباً – بعد إطلاق الفحص الفعلي</small>
+   <small>قريباً بعد تشغيل محرك الفحص</small>
   </div>
  </div>
 </section>
@@ -105,84 +127,152 @@ footer{text-align:center;padding:30px;color:#718198;font-size:12px}
 </footer>
 
 <script>
-let reportText = "";
+let reportText="";
 
-function scan(){
+const headerNames=[
+ ["strict-transport-security","HSTS"],
+ ["content-security-policy","CSP"],
+ ["x-content-type-options","X-Content-Type-Options"],
+ ["x-frame-options","X-Frame-Options"],
+ ["referrer-policy","Referrer-Policy"],
+ ["permissions-policy","Permissions-Policy"]
+];
+
+function addResult(title,status,detail){
+ const div=document.createElement("div");
+ div.className="result";
+
+ const strong=document.createElement("strong");
+ strong.className=status;
+ strong.textContent=title;
+
+ const p=document.createElement("div");
+ p.textContent=detail;
+
+ div.append(strong,p);
+ document.getElementById("results").appendChild(div);
+}
+
+function validPublicDomain(u){
+ const h=u.hostname.toLowerCase();
+
+ if(u.protocol!=="https:")return false;
+ if(!h.includes("."))return false;
+ if(h==="localhost" || h.endsWith(".localhost"))return false;
+ if(h.endsWith(".local") || h.endsWith(".internal"))return false;
+ if(/^\d{1,3}(\.\d{1,3}){3}$/.test(h))return false;
+ if(h.includes(":"))return false;
+ if(u.username || u.password)return false;
+ if(u.port && u.port!=="443")return false;
+
+ return true;
+}
+
+async function scan(){
  const value=document.getElementById("url").value.trim();
  const permission=document.getElementById("permission").checked;
- const output=document.getElementById("results");
- const report=document.getElementById("report");
+ const btn=document.getElementById("scanBtn");
 
  if(!permission){
-  alert("يجب تأكيد ملكية الموقع أو وجود تفويض.");
+  alert("يجب تأكيد ملكية الموقع أو وجود تصريح.");
   return;
  }
 
  let u;
+
  try{
   u=new URL(value);
-  if(!["http:","https:"].includes(u.protocol)) throw 0;
-  if(!u.hostname.includes(".")) throw 0;
-  if(u.username || u.password) throw 0;
+  if(!validPublicDomain(u))throw new Error();
  }catch(e){
-  alert("أدخل رابط موقع صحيحاً مثل https://example.com");
+  alert("أدخل عنوان HTTPS صحيحاً لموقع عام، مثل https://example.com");
   return;
  }
 
- const tests=[];
- let secure=0;
+ btn.disabled=true;
+ btn.textContent="جارٍ الفحص...";
 
- tests.push({
-  name:"صيغة عنوان الموقع",
-  ok:true,
-  detail:"عنوان الموقع قابل للتحليل."
- });
-
- tests.push({
-  name:"اتصال HTTPS",
-  ok:u.protocol==="https:",
-  detail:u.protocol==="https:"
-   ?"الرابط يستخدم HTTPS."
-   :"الرابط لا يستخدم HTTPS."
- });
-
- tests.push({
-  name:"بيانات الدخول داخل الرابط",
-  ok:!u.username&&!u.password,
-  detail:"لم يتم العثور على بيانات دخول داخل عنوان الرابط."
- });
-
- tests.push({
-  name:"اتصال آمن افتراضياً",
-  ok:u.protocol==="https:",
-  detail:"هذه نتيجة تعتمد على صيغة الرابط فقط، وليست اختباراً لشهادة SSL."
- });
-
- secure=tests.filter(t=>t.ok).length;
-
- output.innerHTML="";
- tests.forEach(t=>{
-  const div=document.createElement("div");
-  div.className="result";
-  const title=document.createElement("strong");
-  title.className=t.ok?"good":"warn";
-  title.textContent=(t.ok?"✓ ":"! ")+t.name;
-  const detail=document.createElement("div");
-  detail.textContent=t.detail;
-  div.append(title,detail);
-  output.appendChild(div);
- });
-
- document.getElementById("score").textContent=secure+"/4";
- document.getElementById("checks").textContent=tests.length;
-
- reportText="MOHAMAD CYBER - Preliminary Local Report\n"+
- "Target: "+u.hostname+"\n"+
- "Passed local checks: "+secure+"/4\n"+
- "Note: This is not a vulnerability scan.\n"+
- tests.map(t=>t.name+": "+t.detail).join("\n");
+ const report=document.getElementById("report");
+ const output=document.getElementById("results");
 
  report.classList.remove("hidden");
+ output.innerHTML="";
+ document.getElementById("target").textContent="الموقع: "+u.hostname;
+ document.getElementById("httpsStatus").textContent="جارٍ الاختبار";
+ document.getElementById("headerCount").textContent="--";
+
+ let lines=[];
+ let count=0;
+
+ try{
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),12000);
+
+  const response=await fetch(u.href,{
+   method:"GET",
+   mode:"cors",
+   credentials:"omit",
+   redirect:"follow",
+   signal:controller.signal
+  });
+
+  clearTimeout(timer);
+
+  document.getElementById("httpsStatus").textContent="تم الاتصال";
+
+  addResult("✓ اتصال HTTPS","good",
+   "نجح طلب HTTPS من متصفحك. هذا لا يعرض تفاصيل شهادة SSL.");
+
+  lines.push("HTTPS: connection succeeded");
+
+  const finalURL=new URL(response.url);
+
+  if(finalURL.protocol!=="https:"){
+   addResult("! التحويل النهائي","warn",
+    "انتهى الطلب إلى عنوان غير HTTPS.");
+   lines.push("Redirect: non-HTTPS destination");
+  }
+
+  headerNames.forEach(item=>{
+   const value=response.headers.get(item[0]);
+
+   if(value){
+    count++;
+    addResult("✓ "+item[1],"good",
+     "تم العثور على رأس الحماية.");
+    lines.push(item[1]+": present");
+   }else{
+    addResult("! "+item[1],"warn",
+     "غير موجود أو غير مكشوف للمتصفح. لا يمكن الجزم بأنه غائب.");
+    lines.push(item[1]+": unavailable or not exposed");
+   }
+  });
+
+  document.getElementById("headerCount").textContent=count+"/6";
+
+  addResult("ملاحظة حول النتائج","warn",
+   "قد يمنع CORS قراءة رؤوس الحماية حتى لو كانت موجودة فعلاً. لذلك لا تعتبر النتيجة السلبية دليلاً قاطعاً.");
+
+ }catch(e){
+  document.getElementById("httpsStatus").textContent="غير متاح";
+
+  addResult("تعذر قراءة الموقع","warn",
+   "قد يكون السبب منع CORS أو انتهاء المهلة أو تعذر الاتصال. لا يعني ذلك وجود ثغرة.");
+
+  addResult("حدود الفحص","warn",
+   "لم نتمكن من قراءة استجابة الموقع. نحتاج خادم فحص منفصلاً للحصول على تقرير موثوق.");
+
+  lines.push("Connection inspection: unavailable");
+ }
+
+ reportText=
+ "MOHAMAD CYBER - Browser Security Review\n"+
+ "Target: "+u.hostname+"\n"+
+ lines.join("\n")+
+ "\nNote: Not a penetration test or complete security audit.";
+
+ btn.disabled=false;
+ btn.textContent="بدء الفحص الأمني";
+
  report.scrollIntoView({behavior:"smooth"});
 }
 
@@ -190,10 +280,10 @@ function copyReport(){
  if(!reportText)return;
  if(navigator.clipboard){
   navigator.clipboard.writeText(reportText)
-   .then(()=>alert("تم نسخ التقرير"))
-   .catch(()=>alert("تعذر النسخ"));
+  .then(()=>alert("تم نسخ التقرير"))
+  .catch(()=>alert("تعذر النسخ"));
  }else{
-  alert("النسخ غير مدعوم في هذا المتصفح.");
+  alert("النسخ غير متاح في هذا المتصفح.");
  }
 }
 </script>
